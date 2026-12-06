@@ -1,0 +1,53 @@
+# Nombre del estudiante: Juan Esteban Salgado V.
+# Grupo: 213022_791
+# Programa: Fundamentos de Programación
+# UDR La Plata Huila 
+# Fase 5 - Evaluación Final POA 
+
+# 1. Función (Módulo) que calcula el total de horas semanales y clasifica la jornada
+def evaluar_jornada(recurso):
+    # Desempaquetamos los datos de la fila
+    nombre, lunes, martes, miercoles, jueves, viernes = recurso
+
+    # Suma total de horas semanales
+    total_horas = lunes + martes + miercoles + jueves + viernes
+
+    # Lógica de negocio
+    if total_horas > 40:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estándar"
+
+    return total_horas, clasificacion
+
+
+# 2. Llenado dinámico de la matriz (4 recursos) mediante teclado
+# Formato por fila: [Nombre del recurso, Lunes, Martes, Miércoles, Jueves, Viernes]
+registro_horas = []
+dias_semana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]
+
+print("--- REGISTRO DE HORAS TRABAJADAS ---")
+for i in range(4):
+    print(f"\nDatos del recurso #{i + 1}:")
+    nombre = input("Nombre del recurso: ")
+
+    # Creamos la fila empezando con el nombre
+    fila_recurso = [nombre]
+
+    # Pedimos las horas de cada día y las agregamos a la fila
+    for dia in dias_semana:
+        horas = float(input(f"  Horas trabajadas el {dia}: "))
+        fila_recurso.append(horas)
+
+    # Guardamos la fila completa en la matriz principal
+    registro_horas.append(fila_recurso)
+
+# 3. Salida: Mostrar nombre, total de horas semanales y clasificación
+print("\n--- REPORTE SEMANAL DE JORNADA LABORAL ---")
+for recurso in registro_horas:
+    nombre_recurso = recurso[0]
+    total_semanal, estado_jornada = evaluar_jornada(recurso)
+
+    print(
+        f"Recurso: {nombre_recurso} | Total horas: {total_semanal} | Clasificación: {estado_jornada}"
+    )
